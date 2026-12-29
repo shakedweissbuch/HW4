@@ -61,14 +61,14 @@ public abstract class myAbstractSpaceship implements Spaceship {
     }
 
     @Override
-    public String toString(){
+    public String toString() {
         return getClass().getSimpleName()
-            + "\n\tName=" + getName()
-            + "\n\tCommissionYear=" + getCommissionYear()
-            + "\n\tMaximalSpeed=" + getMaximalSpeed()
-            + "\n\tFirePower=" + getFirePower()
-            + "\n\tCrewMembers=" + getCrewMembers()
-            + "\n\tAnnualMaintenanceCost=" + getAnnualMaintenanceCost();
-    } 
+                + "\n\tName=" + getName()
+                + "\n\tCommissionYear=" + getCommissionYear()
+                + "\n\tMaximalSpeed=" + getMaximalSpeed()
+                + "\n\tFirePower=" + getFirePower()
+                + "\n\tCrewMembers=" + getCrewMembers().size()
+                + "\n\tAnnualMaintenanceCost=" + getAnnualMaintenanceCost();
+    }
 
 }
