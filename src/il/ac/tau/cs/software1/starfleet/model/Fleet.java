@@ -15,9 +15,10 @@ public class Fleet {
 	// The ships of the fleet, in the order in which they were added
 	private List<Spaceship> ships = new ArrayList<>();
 
-	// TODO (Question 11): add a private field that holds the listeners of this fleet
+	private final List<FleetListener> listeners = new ArrayList<>();
 
-	// Adds the given ship to the fleet, unless the fleet already has a ship that is equal to it.
+	// Adds the given ship to the fleet, unless the fleet already has a ship that is
+	// equal to it.
 	// Returns true if the ship was added.
 	public boolean add(Spaceship ship) {
 		if (ships.contains(ship)) {
@@ -28,7 +29,8 @@ public class Fleet {
 		return true;
 	}
 
-	// Removes the given ship from the fleet. Returns true if the ship was in the fleet.
+	// Removes the given ship from the fleet. Returns true if the ship was in the
+	// fleet.
 	public boolean remove(Spaceship ship) {
 		if (!ships.remove(ship)) {
 			return false;
@@ -37,18 +39,21 @@ public class Fleet {
 		return true;
 	}
 
-	// Returns a new list with the ships of the fleet, in the order in which they were added
+	// Returns a new list with the ships of the fleet, in the order in which they
+	// were added
 	public List<Spaceship> getShips() {
 		return new ArrayList<>(ships);
 	}
 
 	// Adds a listener: from now on, it is called after every change of the fleet
 	public void addListener(FleetListener listener) {
-		// TODO (Question 11): implement
+		listeners.add(listener);
 	}
 
 	// Calls all the listeners of the fleet, in the order in which they were added
 	private void notifyListeners() {
-		// TODO (Question 11): implement
-	}
+		for (FleetListener listener : listeners) {
+			listener.fleetChanged();
+    }
+}
 }
